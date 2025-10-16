@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.body }}</p>
+
+<hr>
+<h3>Comments:</h3>
+<ul>
+    {% for comment in comments %}
+        <li><strong>{{ comment.author }}</strong>: {{ comment.text }}</li>
+    {% empty %}
+        <li>No comments yet.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>Add a Comment</h3>
+
+<!-- Show form validation errors -->
+{% if form.errors %}
+    <div style="color: rgb(255, 0, 200); margin-bottom: 15px;">
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<!--  Disable browser validation -->
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Post Comment</button>
+</form>
+
+<a href="{% url 'post_list' %}">Back to Posts</a>
+{% endblock %}
